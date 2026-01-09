@@ -1,0 +1,66 @@
+import { Button, Stack } from '@mui/material'
+import React from 'react'
+import { useDispatch } from 'react-redux'
+import { createPostReaction } from '../../redux/slice/reactions/reactionAction'
+
+export const Reactions = ({handleMouseOver, handleMouseOut,postId} ) => {
+
+    console.log("reactions postId", postId)
+    const dispatch = useDispatch()
+    // const [reactions, setReactions] = useState('Like')
+
+    // const handleClick = (emoji) => {
+    //     console.log(emoji)
+   
+    //     setReactions(emoji)
+    //     const reaction = { reactions: reactions, postId: postId }
+    //     console.log(reaction)
+    //     dispatch(createReaction(reaction))
+    // }
+
+    const handleReactions = (emoji) => {
+        console.log(postId)
+        const newReaction = {reaction: emoji, postId: postId}
+        dispatch(createPostReaction(newReaction))
+        // window.location.reload()
+    }
+
+
+
+
+  return (
+
+
+    <Stack
+        flexDirection={'row'}
+        onMouseOver={handleMouseOver} 
+        onMouseOut={handleMouseOut}
+        sx={{
+            backgroundColor: '#fff',
+            zIndex: '1',
+            position: 'absolute',
+            top: '-35px',
+            left: '-10px',
+            display: 'flex',
+            width: '300px',
+            transition: 'ease-in-out',
+            justifyContent: 'center',
+            alignItems: 'center',
+            '&:hover': {
+                cursor: 'pointer'
+
+            }
+        }
+        }
+    >
+    <Button onClick={() => handleReactions('Like')} sx={{padding: '0', width: '60px', minWidth: '0', fontSize: "20px", }}>👍</Button>
+    <Button  onClick={() => handleReactions('Celebrate' )} sx={{padding: '0',width: '60px', minWidth: '0', fontSize: "20px"}}>👏</Button>
+    <Button  onClick={() => handleReactions('Support')} sx={{padding: '0', width: '60px', minWidth: '0', fontSize: "20px"}}>🤝</Button>
+    <Button  onClick={() => handleReactions('Love')} sx={{padding: '0', width: '60px', minWidth: '0', fontSize: "20px"}}>❤️</Button>
+    <Button onClick={() => handleReactions('Insightful')} sx={{padding: '0', width: '60px', minWidth: '0', fontSize: "20px"}}>💡</Button>
+    <Button onClick={() => handleReactions('Funny')} sx={{padding: '0', width: '60px', minWidth: '0', fontSize: "20px"}}>😂</Button>       
+    </Stack>
+  )
+}
+
+// export default Reactions

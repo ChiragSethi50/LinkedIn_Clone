@@ -1,0 +1,33 @@
+.create-post-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #fff;
+    width: 40vw;
+    height: 50vh;
+    position: fixed;
+    top: 175px;
+    z-index: 1;
+    left: 400px;
+    border-radius: 10px;
+}
+
+.MuiDialog-root .MuiDialog-container .MuiPaper-root{
+    max-width:unset !important;
+}
+.MuiDialogContent-root{
+    padding: unset !important;
+}
+.MuiInputBase-input{
+    width: unset !important;
+}
+.dialogbox>.MuiDialog-container{
+    align-items: flex-start !important;
+}
+.myNetworkAccordion .MuiButtonBase-root{
+    min-height: 52px !important;
+}
+.myNetworkAccordion 
+.MuiAccordionSummary-content.Mui-expanded{
+    margin: 12px 0px !important;
+}
