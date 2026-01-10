@@ -3,6 +3,7 @@ import styles from "./Footer.module.css";
 import Logo from "../../assets/logo-black.png";
 
 const Footer = () => {
+  const year = new Date().getFullYear()
   return (
     <div className={styles.footer}>
 
@@ -10,7 +11,7 @@ const Footer = () => {
         <li className={styles.listTag} >
           <span className={styles.footerYear}>
           <img src={Logo} alt='icon' width={'56px'} />
-           © 2024 </span>
+           © {year} </span>
         </li>
         
         <li className={styles.listTag} >About</li>
